@@ -1,23 +1,14 @@
 ---
-title: 'FFmpeg Vertical 9:16 Gaming Clip Pipeline: Crop, Loudness Normalization &
-  6-Up Contact Sheets'
-date: '2026-12-16'
-lane: '03'
-slug: ffmpeg-916-vertical-clip-pipeline
-author: AllieCat Productions
-description: 'Build a vertical 9:16 gaming clip pipeline with FFmpeg: crop and scale
-  to 1080x1920, two-pass loudnorm to -14 LUFS, and 6-up QC contact sheets.'
-tags:
-- ffmpeg
-- video-editing
-- streaming
-- loudness-normalization
-- h264
+title: "FFmpeg Vertical 9:16 Gaming Clip Pipeline: Crop, Loudness Normalization & 6-Up Contact Sheets"
+date: "2026-12-16"
+lane: "03"
+slug: "ffmpeg-916-vertical-clip-pipeline"
+author: "AllieCat Productions"
+description: "Build a vertical 9:16 gaming clip pipeline with FFmpeg: crop and scale to 1080x1920, two-pass loudnorm to -14 LUFS, and 6-up QC contact sheets."
+tags: ["ffmpeg", "video-editing", "streaming", "loudness-normalization", "h264"]
 draft: false
-categories:
-- Creator Workflows
+categories: ["Creator Workflows"]
 review_passes: 3
-permalink: bella-brain/blog-publish-repo/content/posts/03/ffmpeg-916-vertical-clip-pipeline
 ---
 
 # FFmpeg Vertical 9:16 Gaming Clip Pipeline: Crop, Loudness Normalization & 6-Up Contact Sheets

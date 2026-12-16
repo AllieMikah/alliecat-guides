@@ -64,6 +64,8 @@ INTERNAL_LEAK_PATTERNS = [
     (r"bella_final", "internal-review-field"),
     (r"ALLIESPC", "internal-hostname"),
     (r"blog-staging", "internal-staging-path"),
+    (r"bella-brain", "internal-memory-permalink"),
+    (r"trio-ops|trio-filings", "internal-ops-permalink"),
 ]
 
 
