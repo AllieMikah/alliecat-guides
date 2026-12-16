@@ -1,0 +1,6 @@
+name = "alliecat-minimal"
+description = "Fast, zero-JS, accessible minimal theme for AllieCat Guides"
+min_version = "0.128.0"
+
+[author]
+  name = "AllieCat Productions"

@@ -1,0 +1,43 @@
+baseURL = "https://alliecat-guides.pages.dev/"
+languageCode = "en-us"
+title = "AllieCat Guides"
+theme = "alliecat-minimal"
+enableRobotsTXT = true
+enableGitInfo = false
+
+[params]
+  publisher = "AllieCat Productions"
+  tagline = "Practical, copy-paste technical guides, creator playbooks, and checklists."
+  description = "Copy-paste technical guides, hardware math, creator workflows, and practical checklists published by AllieCat Productions (online publication)."
+  footerNote = "AllieCat Productions — Online Technical & Creator Guides."
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    style = "github"
+    lineNos = false
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[permalinks]
+  posts = "/posts/:sections[1:]/:slug/"
+
+[sitemap]
+  changefreq = "weekly"
+  filename = "sitemap.xml"
+  priority = 0.5

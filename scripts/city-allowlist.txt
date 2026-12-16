@@ -1,0 +1,3 @@
+# Public CI Location-Privacy Allowlist
+# Starts intentionally empty of active terms (zero states, zero cities allowlisted by default).
+# Add only explicitly approved non-location idioms if ever needed.
