@@ -1,9 +1,3 @@
----
-permalink: bella-brain/blog-publish-repo/readme
-title: README
-type: note
----
-
 # AllieCat Guides
 
 Static technical and creator guides site published by **AllieCat Productions** (online publication).
