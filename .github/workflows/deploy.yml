@@ -87,13 +87,11 @@ jobs:
 
       - name: Deploy to Cloudflare Pages (primary $0/mo spine)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.target.outputs.mode == 'cloudflare'
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: ${{ vars.CF_PAGES_PROJECT || 'alliecat-guides' }}
-          directory: public
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'alliecat-guides' }}
+        run: npx --yes wrangler@3 pages deploy public --project-name="$CF_PAGES_PROJECT"
 
   deploy-gh-pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify-and-build.outputs.deploy_target == 'github-pages'
