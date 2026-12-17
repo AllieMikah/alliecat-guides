@@ -1,8 +1,8 @@
 {{ define "main" }}
   <article>
     <div class="meta">
-      {{ with .Params.categories }}
-        {{ range . }}<a class="badge" href="{{ (printf "categories/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}
+      {{ range .GetTerms "categories" }}
+        <a class="badge" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
       {{ end }}
       {{ if not .Date.IsZero }}
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
@@ -24,10 +24,10 @@
 
     {{ .Content }}
 
-    {{ with .Params.tags }}
+    {{ with .GetTerms "tags" }}
     <hr>
     <div class="tags" aria-label="Tags">
-      {{ range . }}<a class="tag" href="{{ (printf "tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>{{ end }}
+      {{ range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
     </div>
     {{ end }}
   </article>
