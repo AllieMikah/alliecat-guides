@@ -34,18 +34,22 @@ US_STATES_ABBR = (
     "MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY"
 )
 
+STREET_FALSE_PREFIXES = {
+    "per", "forces", "is", "are", "of", "the", "a", "an", "to", "in", "by", "with", "at", "for", "on", "as",
+}
+
 RESIDENCE_PATTERNS = [
     (r"\b(based|located|residing|reside)\s+in\s+([A-Za-z][A-Za-z0-9'-]*)", "residence-phrase", False),
     (r"\b(living|live)\s+in\s+([A-Za-z][A-Za-z0-9'-]*)", "live-in-phrase", True),
     (r"\b(i|we)\s+live\s+in\s+([A-Za-z][A-Za-z0-9'-]*)", "personal-live-in-phrase", True),
     (r"\b(my\s+hometown|our\s+office|home\s+base|headquarters|hq\s+in)\b", "personal-location-phrase", False),
     (r"\bshipping\s+from(?:\s+([A-Za-z][A-Za-z0-9'-]*))?", "origin-location-phrase", False),
-    (r"\b\d{1,5}\s+[A-Z][a-zA-Z]+\s+(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Ln|Lane|Dr|Drive|Ct|Court|Way|Terrace|Place|Circle|Trail|Parkway|Square|Highway)\b", "street-address", False),
-    (rf"\b(?:{US_STATES_ABBR}|{US_STATES_FULL})\s+\d{{5}}(?:-\d{{4}})?\b", "state-zip", False),
-    (r"\b(?:ZIP|Postal\s+Code)\s*[:=]?\s*\d{5}(?:-\d{{4}})?\b", "zip-context", False),
+    (r"\b\d{1,5}\s+([A-Z][a-zA-Z]+)\s+(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Boulevard|Ln|Lane|Dr|Drive|Ct|Court|Way|Terrace|Place|Circle|Trail|Parkway|Square|Highway)\b", "street-address", False),
+    (rf"(?<![-\w])({US_STATES_ABBR}|{US_STATES_FULL})\s+\d{{5}}(?:-\d{{4}})?\b", "state-zip", False),
+    (r"\b(?:ZIP|Postal\s+Code)\s*[:=]?\s*\d{5}(?:-\d{4})?\b", "zip-context", False),
     (r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b", "rfc1918-lan-ip", False),
     (r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b", "tailscale-cgnat-ip", False),
-    (r"\b[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(?:local|home|lan|internal)\b", "lan-hostname", False),
+    (r"(?<![a-z0-9_-])(?!(?:jail|customisation|paths-[a-z0-9_-]+)\.local\b)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(?:local|home(?![.-])|lan|internal)\b", "lan-hostname", False),
     (rf"\b(?:from|in|to)\s+(?:{US_STATES_FULL})\b", "state-in-bio-or-origin", False),
 ]
 
@@ -66,6 +70,8 @@ INTERNAL_LEAK_PATTERNS = [
     (r"blog-staging", "internal-staging-path"),
     (r"bella-brain", "internal-memory-permalink"),
     (r"trio-ops|trio-filings", "internal-ops-permalink"),
+    (r"(?m)^##\s+(?:WORK|CLOSE)\b", "internal-filing-appendix"),
+    (r"\bdiscrepancy-log\.md\b", "internal-discrepancy-log"),
 ]
 
 
@@ -111,6 +117,9 @@ def scan_text(path: pathlib.Path, rel: str, allowlist: set[str], blocklist: set[
         errs.append(f"{rel}: UTF8_BOM_FORBIDDEN")
     if b"\r\n" in raw:
         errs.append(f"{rel}: CRLF_FORBIDDEN (must use Unix LF)")
+    bad_ctrl = sorted({b for b in raw if b < 32 and b not in (9, 10, 13)})
+    if bad_ctrl:
+        errs.append(f"{rel}: CONTROL_BYTE_FORBIDDEN ({bad_ctrl})")
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError as e:
@@ -126,6 +135,14 @@ def scan_text(path: pathlib.Path, rel: str, allowlist: set[str], blocklist: set[
             if req_upper:
                 tok = m.group(2) if m.lastindex and m.lastindex >= 2 else ""
                 if not (tok and tok[0].isupper()):
+                    continue
+            if label == "street-address":
+                st_word = m.group(1) if m.lastindex and m.lastindex >= 1 else ""
+                if st_word.lower() in STREET_FALSE_PREFIXES or not (st_word and st_word[0].isupper()):
+                    continue
+            if label == "state-zip":
+                st_tok = m.group(1) if m.lastindex and m.lastindex >= 1 else ""
+                if len(st_tok) == 2 and not st_tok.isupper():
                     continue
             snippet = m.group(0)
             if not is_allowlisted(snippet, allowlist):
