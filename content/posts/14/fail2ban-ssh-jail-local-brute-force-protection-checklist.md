@@ -74,9 +74,11 @@ The `jail.conf` header is explicit about the override pattern that survives pack
 #           or separate .conf files under jail.d/ directory, e.g.:
 ```
 
-> # YOU SHOULD NOT MODIFY THIS FILE.
-> # It will probably be overwritten or improved in a distribution update.
-> # Provide customizations in a jail.local file or a jail.d/customisation.local.
+```ini
+# YOU SHOULD NOT MODIFY THIS FILE.
+# It will probably be overwritten or improved in a distribution update.
+# Provide customizations in a jail.local file or a jail.d/customisation.local.
+```
 
 So create `/etc/fail2ban/jail.local` (or drop files into `/etc/fail2ban/jail.d/*.conf`) and put every customization there.
 
