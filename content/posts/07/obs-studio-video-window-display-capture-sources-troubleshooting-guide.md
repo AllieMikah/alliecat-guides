@@ -15,13 +15,7 @@ review_passes: 3
 
 Three OBS Studio source types cover almost every capture job: Video Capture Device for webcams and capture cards, Window Capture for one specific window, and Display Capture for a whole monitor. Each has its own property set, and most "black screen" and "blank source" reports trace back to a property that was never tuned or a capture method mismatch. This guide walks through the documented settings for each source, gives a copy-paste triage checklist, and maps the common failure modes to fixes.
 
-One documented caveat first: the OBS knowledge base pages behind this guide carry their own banner, dated 2022-01-11 on all three pages:
-
-> The OBS knowledge base is still currently a work in progress. While it is publicly accessible, we ask that you avoid linking users to any knowledge base pages at this time.
-
-Treat the pages as reference documentation, not as a promise of future layout.
-
-## Quick Copy-Paste Summary / Deliverable
+## Quick Copy-Paste Summary
 
 Capture-source selection and triage checklist:
 

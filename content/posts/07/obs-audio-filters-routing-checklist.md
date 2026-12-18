@@ -13,11 +13,9 @@ review_passes: 3
 
 # OBS Studio Audio Filters & Multi-Track Routing Checklist: Clean Mic Chain & VOD Track Setup
 
-This guide builds a clean microphone chain and a multi-track routing setup in OBS Studio using the official OBS Studio Knowledge Base (obsproject.com/kb/) as the only source. Every page cited below was live-checked with HTTP 200 on 2026-12-16. All audio sources here are generic: Mic/Aux (your microphone), Desktop Audio (game and system sound), and Music (background tracks). Swap in your own device names; nothing else needs to change.
+This guide builds a clean microphone chain and a multi-track routing setup in OBS Studio using the official OBS Studio Knowledge Base (obsproject.com/kb/) as the only source. All audio sources here are generic: Mic/Aux (your microphone), Desktop Audio (game and system sound), and Music (background tracks). Swap in your own device names; nothing else needs to change.
 
-One honesty note up front: the OBS KB carries a standing banner saying it is a work in progress, so page wording can shift. The access date on every source below is the date this guide was written.
-
-## Quick Copy-Paste Summary / Deliverable
+## Quick Copy-Paste Summary
 
 ### 1. Filter Chain Order (copy-paste)
 
